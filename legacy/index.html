@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baqer Qasim - Personal Portfolio</title>
+    <script>document.documentElement.classList.add('js-enabled');</script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="header">
+        <div class="container">
+            <a href="#home" class="logo animate-fade-in">Baqer Qasim</a>
+            <div class="header-actions">
+                <nav class="nav" id="navMenu">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link smooth-scroll active">Home</a></li>
+                        <li><a href="#about" class="nav-link smooth-scroll">About</a></li>
+                        <li><a href="#projects" class="nav-link smooth-scroll">Projects</a></li>
+                        <li><a href="#accounts" class="nav-link smooth-scroll">Profiles</a></li>
+                        <li><a href="#contact" class="nav-link smooth-scroll">Contact</a></li>
+                    </ul>
+                </nav>
+                <!-- Theme Switcher -->
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <!-- Hamburger Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" title="Toggle Menu" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content animate-slide-up">
+                <h2>Baqer Qasim</h2>
+                <div class="typing-container">
+                    I am a <span class="typed-text" id="typedText"></span><span class="cursor">&nbsp;</span>
+                </div>
+                <div class="hero-btns">
+                    <button class="cta-btn" onclick="scrollToSection('projects')">
+                        View Projects <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="cta-secondary-btn" onclick="scrollToSection('contact')">
+                        Get In Touch <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="mouse-wheel"></div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">About Me</h2>
+            <div class="about-layout animate-slide-up">
+                <div class="about-image-container">
+                    <div class="about-image-glow"></div>
+                    <div class="about-image">
+                        <span class="about-image-inner">💻</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p class="about-bio">
+                        I am <span class="bio-highlight">Baqer Qasim</span>, a dedicated frontend developer with a strong focus on crafting modern, performant, and premium web interfaces. I turn complex ideas into elegant, responsive digital solutions with clean code practices.
+                    </p>
+                    <p class="about-bio">
+                        My expertise lies in translating UI/UX designs into fully functional interactive layouts, building smooth micro-animations, and optimizing web experiences for maximum accessibility and performance.
+                    </p>
+                    
+                    <h3 class="skills-title">Core Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <div class="skill-info">
+                                <span class="skill-name">HTML5 / CSS3</span>
+                                <span class="skill-pct">95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-pct="95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-info">
+                                <span class="skill-name">JavaScript (ES6+)</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-pct="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-info">
+                                <span class="skill-name">Responsive Design</span>
+                                <span class="skill-pct">95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-pct="95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-info">
+                                <span class="skill-name">UI/UX Development</span>
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-pct="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Featured Work</h2>
+            <div class="projects-grid animate-slide-up">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="project-image-box">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag">Web App</span>
+                            <span class="project-tag">JavaScript</span>
+                        </div>
+                        <h3 class="project-title">Aether Dashboard</h3>
+                        <p class="project-desc">A premium cloud-analytics visualization interface featuring dynamic chart simulations, dark theme, and grid-based responsive cards.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="project-image-box">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag">E-Commerce</span>
+                            <span class="project-tag">HTML5/CSS3</span>
+                        </div>
+                        <h3 class="project-title">NovaCommerce</h3>
+                        <p class="project-desc">A responsive shop interface detailing interactive cart modules, filter panels, and premium glassmorphic list components.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <div class="project-image-box">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag">UI/UX</span>
+                            <span class="project-tag">Animations</span>
+                        </div>
+                        <h3 class="project-title">Zenith Showcase</h3>
+                        <p class="project-desc">An interactive portfolio shell with complex CSS animation keyframes, scroll trackers, and tailored modern typography.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="accounts" class="accounts">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Social Profiles</h2>
+            <div class="accounts-grid animate-slide-up">
+                <a href="https://twitter.com/baqerqasim" class="account-card twitter" target="_blank" rel="noopener noreferrer">
+                    <div class="icon-wrapper">
+                        <i class="fa-brands fa-twitter"></i>
+                    </div>
+                    <h3>Twitter / X</h3>
+                    <p>@baqerqasim</p>
+                </a>
+                <a href="https://instagram.com/baqerqasim" class="account-card instagram" target="_blank" rel="noopener noreferrer">
+                    <div class="icon-wrapper">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>@baqerqasim</p>
+                </a>
+                <a href="https://linkedin.com/in/baqerqasim" class="account-card linkedin" target="_blank" rel="noopener noreferrer">
+                    <div class="icon-wrapper">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p>baqerqasim</p>
+                </a>
+                <a href="https://github.com/baqerqasim" class="account-card github" target="_blank" rel="noopener noreferrer">
+                    <div class="icon-wrapper">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p>baqerqasim</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Get In Touch</h2>
+            <div class="contact-layout animate-slide-up">
+                <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="formName">Full Name</label>
+                        <input type="text" id="formName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formEmail">Email Address</label>
+                        <input type="email" id="formEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formMessage">Your Message</label>
+                        <textarea id="formMessage" placeholder="How can I help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fa-solid fa-spinner spinner"></i>
+                        <span>Send Message</span>
+                    </button>
+                </form>
+                <p class="form-message hidden" id="formResponse">Your message has been sent successfully!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Baqer Qasim. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

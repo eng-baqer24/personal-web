@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(120)
+  email     String   @db.VarChar(254)
+  message   String   @db.Text
+  ipHash    String?  @db.VarChar(64)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([ipHash, createdAt])
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(200)
+  description String   @db.Text
+  tags        String[]
+  githubUrl   String?  @db.VarChar(500)
+  demoUrl     String?  @db.VarChar(500)
+  iconName    String   @default("layout") @db.VarChar(50)
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Skill {
+  id         String @id @default(cuid())
+  name       String @db.VarChar(120)
+  percentage Int
+  sortOrder  Int    @default(0)
+
+  @@index([sortOrder])
+}
+
+model SocialProfile {
+  id        String @id @default(cuid())
+  platform  String @db.VarChar(50)
+  handle    String @db.VarChar(120)
+  url       String @db.VarChar(500)
+  sortOrder Int    @default(0)
+
+  @@index([sortOrder])
+}
