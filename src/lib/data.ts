@@ -24,67 +24,67 @@ export type SocialItem = {
 export const fallbackProjects: ProjectItem[] = [
   {
     id: "1",
-    title: "Aether Dashboard",
+    title: "Renaissance Restaurant",
     description:
-      "A premium cloud-analytics visualization interface featuring dynamic chart simulations, dark theme, and grid-based responsive cards.",
-    tags: ["Web App", "JavaScript"],
-    githubUrl: "#",
-    demoUrl: "#",
-    iconName: "chart-pie",
+      "A fine dining restaurant website for Renaissance in Baghdad — menu showcase, table reservations, signature dishes, guest reviews, and an elegant responsive experience.",
+    tags: ["Web App", "Responsive UI"],
+    githubUrl: null,
+    demoUrl: "https://rest-system.vercel.app/",
+    iconName: "utensils",
   },
   {
     id: "2",
-    title: "NovaCommerce",
+    title: "Personal Portfolio",
     description:
-      "A responsive shop interface detailing interactive cart modules, filter panels, and premium glassmorphic list components.",
-    tags: ["E-Commerce", "HTML5/CSS3"],
-    githubUrl: "#",
-    demoUrl: "#",
-    iconName: "shopping-cart",
+      "My personal portfolio built with Next.js, Supabase, and Prisma — featuring project showcase, contact form with email delivery, dark mode, and dynamic content from the database.",
+    tags: ["Next.js", "Portfolio"],
+    githubUrl: null,
+    demoUrl: "https://personal-web-weld-pi.vercel.app/",
+    iconName: "layout",
   },
   {
     id: "3",
-    title: "Zenith Showcase",
+    title: "HR System",
     description:
-      "An interactive portfolio shell with complex CSS animation keyframes, scroll trackers, and tailored modern typography.",
-    tags: ["UI/UX", "Animations"],
-    githubUrl: "#",
-    demoUrl: "#",
-    iconName: "briefcase",
+      "A human resources management platform for employee records, leave requests, attendance tracking, and admin dashboards — currently under development.",
+    tags: ["Web App", "Dashboard"],
+    githubUrl: null,
+    demoUrl: null,
+    iconName: "users",
   },
 ];
 
 export const fallbackSkills: SkillItem[] = [
-  { id: "1", name: "HTML5 / CSS3", percentage: 95 },
-  { id: "2", name: "JavaScript (ES6+)", percentage: 90 },
-  { id: "3", name: "Responsive Design", percentage: 95 },
-  { id: "4", name: "UI/UX Development", percentage: 85 },
+  { id: "1", name: "HTML5 / CSS3", percentage: 75 },
+  { id: "2", name: "JavaScript (ES6+)", percentage: 65 },
+  { id: "3", name: "Responsive Design", percentage: 72 },
+  { id: "4", name: "UI/UX Development", percentage: 58 },
 ];
 
 export const fallbackSocials: SocialItem[] = [
   {
     id: "1",
-    platform: "twitter",
-    handle: "@baqerqasim",
-    url: "https://twitter.com/baqerqasim",
+    platform: "whatsapp",
+    handle: "07706097091",
+    url: "https://wa.me/9647706097091",
   },
   {
     id: "2",
-    platform: "instagram",
-    handle: "@baqerqasim",
-    url: "https://instagram.com/baqerqasim",
+    platform: "email",
+    handle: "baqerq873@gmail.com",
+    url: "mailto:baqerq873@gmail.com",
   },
   {
     id: "3",
     platform: "linkedin",
-    handle: "baqerqasim",
-    url: "https://linkedin.com/in/baqerqasim",
+    handle: "Baqer Al-Shmarey",
+    url: "https://www.linkedin.com/in/baqer-al-shmarey-556bb32a1",
   },
   {
     id: "4",
     platform: "github",
-    handle: "baqerqasim",
-    url: "https://github.com/baqerqasim",
+    handle: "eng-baqer24",
+    url: "https://github.com/eng-baqer24",
   },
 ];
 

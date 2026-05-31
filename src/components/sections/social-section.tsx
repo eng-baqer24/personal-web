@@ -1,18 +1,18 @@
-import { Bird, Camera, Code2, Network } from "lucide-react";
+import { Code2, Mail, MessageCircle, Network } from "lucide-react";
 import Link from "next/link";
 import type { SocialItem } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const platformStyles: Record<string, { bar: string; icon: string; label: string }> = {
-  twitter: {
-    bar: "bg-[#1da1f2]",
-    icon: "bg-[#1da1f2]",
-    label: "Twitter / X",
+  whatsapp: {
+    bar: "bg-[#25D366]",
+    icon: "bg-[#25D366]",
+    label: "WhatsApp",
   },
-  instagram: {
-    bar: "bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]",
-    icon: "bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]",
-    label: "Instagram",
+  email: {
+    bar: "bg-[#6366f1]",
+    icon: "bg-[#6366f1]",
+    label: "Email",
   },
   linkedin: {
     bar: "bg-[#0077b5]",
@@ -27,8 +27,8 @@ const platformStyles: Record<string, { bar: string; icon: string; label: string 
 };
 
 const platformIcons = {
-  twitter: Bird,
-  instagram: Camera,
+  whatsapp: MessageCircle,
+  email: Mail,
   linkedin: Network,
   github: Code2,
 } as const;
@@ -41,19 +41,21 @@ export function SocialSection({ profiles }: SocialSectionProps) {
   return (
     <section id="accounts" className="bg-secondary/50 py-24">
       <div className="container mx-auto max-w-6xl px-6">
-        <h2 className="section-title">Social Profiles</h2>
+        <h2 className="section-title">Connect With Me</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {profiles.map((profile) => {
             const style = platformStyles[profile.platform] ?? platformStyles.github;
             const Icon =
               platformIcons[profile.platform as keyof typeof platformIcons] ??
               Code2;
+            const opensNewTab = profile.url.startsWith("http");
+
             return (
               <Link
                 key={profile.id}
                 href={profile.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={opensNewTab ? "_blank" : undefined}
+                rel={opensNewTab ? "noopener noreferrer" : undefined}
                 className="group relative overflow-hidden rounded-2xl border border-border bg-card/85 p-8 text-center shadow-lg transition-transform hover:-translate-y-1"
               >
                 <span
@@ -69,7 +71,9 @@ export function SocialSection({ profiles }: SocialSectionProps) {
                   <Icon className="size-7" />
                 </div>
                 <h3 className="text-lg font-bold">{style.label}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{profile.handle}</p>
+                <p className="mt-1 break-all text-sm text-muted-foreground">
+                  {profile.handle}
+                </p>
               </Link>
             );
           })}

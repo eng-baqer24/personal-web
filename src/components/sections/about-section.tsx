@@ -46,15 +46,13 @@ export function AboutSection({ skills }: AboutSectionProps) {
           </div>
 
           <div className="space-y-5 text-muted-foreground">
-            <p className="text-lg">
-              I am <span className="font-semibold text-foreground">Baqer Qasim</span>,
-              a dedicated frontend developer with a strong focus on crafting modern,
-              performant, and premium web interfaces.
-            </p>
-            <p className="text-lg">
-              My expertise lies in translating UI/UX designs into fully functional
-              interactive layouts, building smooth micro-animations, and optimizing web
-              experiences for maximum accessibility and performance.
+            <p className="text-lg leading-relaxed">
+              I&apos;m <span className="font-semibold text-foreground">Baqer Qasim</span>,
+              a Renewable Energy Engineering graduate who transitioned into software
+              development to pursue a passion for technology. As a Frontend Developer, I
+              enjoy building modern, responsive, and engaging web experiences. I&apos;m
+              always eager to learn, grow, and contribute to innovative projects that make
+              a meaningful impact.
             </p>
 
             <h3 className="pt-4 text-2xl font-bold text-foreground">Core Skills</h3>
