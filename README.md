@@ -36,6 +36,9 @@ Next.js portfolio with **Prisma**, **Supabase (PostgreSQL)**, **shadcn/ui**, and
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`)
    - `RATE_LIMIT_SECRET`
+   - `RESEND_API_KEY` — from [resend.com](https://resend.com)
+   - `CONTACT_TO_EMAIL` — your inbox for contact form messages
+   - `RESEND_FROM_EMAIL` — sender (use `onboarding@resend.dev` until you verify a domain)
 6. Redeploy after saving settings
 
 `vercel.json` in the repo forces the correct Next.js build command.

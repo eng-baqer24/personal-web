@@ -1,10 +1,26 @@
 import { NextResponse } from "next/server";
+import { sendContactEmail, isEmailConfigured } from "@/lib/email";
 import { isDatabaseConfigured } from "@/lib/env";
 import { getPrismaClient } from "@/lib/prisma";
 import { checkRateLimit, getClientIp, hashIp } from "@/lib/rate-limit";
 import { contactFormSchema } from "@/lib/validations";
 
 export const runtime = "nodejs";
+
+async function saveToDatabase(
+  data: { name: string; email: string; message: string; ipHash: string },
+): Promise<boolean> {
+  if (!isDatabaseConfigured()) {
+    return false;
+  }
+  try {
+    await getPrismaClient().contactMessage.create({ data });
+    return true;
+  } catch (error) {
+    console.error("Failed to save contact message:", error);
+    return false;
+  }
+}
 
 export async function POST(request: Request) {
   try {
@@ -38,19 +54,34 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!isDatabaseConfigured()) {
+    if (!isEmailConfigured() && !isDatabaseConfigured()) {
       return NextResponse.json(
         {
           error:
-            "Contact service is not configured yet. Please set DATABASE_URL in your environment.",
+            "Contact service is not configured. Please set RESEND_API_KEY and CONTACT_TO_EMAIL.",
         },
         { status: 503 },
       );
     }
 
-    await getPrismaClient().contactMessage.create({
-      data: { name, email, message, ipHash },
-    });
+    const emailResult = await sendContactEmail({ name, email, message });
+    const dbSaved = await saveToDatabase({ name, email, message, ipHash });
+
+    if (!emailResult.ok && !dbSaved) {
+      return NextResponse.json(
+        {
+          error:
+            emailResult.reason === "email_not_configured"
+              ? "Email delivery is not configured yet."
+              : "Could not send your message. Please try again later.",
+        },
+        { status: 500 },
+      );
+    }
+
+    if (!emailResult.ok && dbSaved) {
+      console.warn("Message saved to database but email failed:", emailResult.reason);
+    }
 
     return NextResponse.json({
       message: "Your message has been sent successfully!",
